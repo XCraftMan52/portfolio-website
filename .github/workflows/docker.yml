@@ -3,6 +3,12 @@ name: Build and Deploy
 on:
   push:
     branches: [main]
+    # Workflow, Renovate config and docs changes don't change the image, so
+    # they shouldn't publish one (iac would then redeploy the site).
+    paths-ignore:
+      - ".github/**"
+      - "renovate.json"
+      - "**.md"
   workflow_dispatch:
 
 permissions:
