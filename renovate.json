@@ -2,17 +2,61 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigests",
     ":dependencyDashboard",
     ":semanticCommits"
   ],
   "timezone": "America/New_York",
   "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "minimumReleaseAge": "0 days",
     "labels": ["security"]
   },
   "packageRules": [
+    {
+      "description": "Commit messages, e.g. chore(deps): update foo ( 1.2.3 → 1.2.4 )",
+      "matchUpdateTypes": ["major"],
+      "semanticCommitType": "feat",
+      "commitMessagePrefix": "{{semanticCommitType}}({{semanticCommitScope}})!:",
+      "commitMessageExtra": "( {{currentVersion}} → {{newVersion}} )",
+      "labels": ["type/major"]
+    },
+    {
+      "matchUpdateTypes": ["minor"],
+      "semanticCommitType": "feat",
+      "commitMessageExtra": "( {{currentVersion}} → {{newVersion}} )",
+      "labels": ["type/minor"]
+    },
+    {
+      "matchUpdateTypes": ["patch"],
+      "semanticCommitType": "chore",
+      "commitMessageExtra": "( {{currentVersion}} → {{newVersion}} )",
+      "labels": ["type/patch"]
+    },
+    {
+      "matchUpdateTypes": ["digest", "pin", "pinDigest"],
+      "semanticCommitType": "chore",
+      "labels": ["type/digest"]
+    },
+    {
+      "matchUpdateTypes": ["digest"],
+      "commitMessageExtra": "( {{currentDigestShort}} → {{newDigestShort}} )"
+    },
+    {
+      "matchManagers": ["npm"],
+      "semanticCommitScope": "deps"
+    },
+    {
+      "matchManagers": ["dockerfile"],
+      "semanticCommitScope": "docker"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "semanticCommitScope": "ci"
+    },
     {
       "description": "Next.js and React move together",
       "matchPackageNames": [
