@@ -45,24 +45,3 @@ jobs:
           context: .
           push: true
           tags: ghcr.io/xcraftman52/portfolio-website:latest
-  deploy:
-    name: Deploy to VPS
-    runs-on: ubuntu-latest
-    needs: build
-
-    steps:
-      - name: Deploy using SSH
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          envs: IMAGE_NAME  # <--- important to pass env var to remote shell
-          script: |
-            cd /opt/docker/portfolio-website
-            docker login ghcr.io -u xcraftman52 -p ${{ secrets.GHCR_PAT }}
-            docker pull $IMAGE_NAME
-            docker compose stop portfolio-website
-            docker compose rm -f portfolio-website
-            docker system prune -f
-            docker compose up portfolio-website -d
