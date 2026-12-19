@@ -48,15 +48,21 @@
     },
     {
       "matchManagers": ["npm"],
-      "semanticCommitScope": "deps"
+      "semanticCommitScope": "deps",
+      "addLabels": ["renovate/npm"]
     },
     {
-      "matchManagers": ["dockerfile"],
-      "semanticCommitScope": "docker"
+      "matchDatasources": ["docker"],
+      "semanticCommitScope": "container",
+      "commitMessageTopic": "image {{depName}}",
+      "addLabels": ["renovate/container"]
     },
     {
       "matchManagers": ["github-actions"],
-      "semanticCommitScope": "ci"
+      "semanticCommitType": "ci",
+      "semanticCommitScope": "github-action",
+      "commitMessageTopic": "action {{depName}}",
+      "addLabels": ["renovate/github-action"]
     },
     {
       "description": "Next.js and React move together",
